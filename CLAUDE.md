@@ -31,7 +31,8 @@ For a quick check without a server, use Flask's test client: `python -c "from ap
 
 - **`app.py`**: the whole app, a single module with no blueprints or app factory. Templates link to routes by function name through `url_for(...)` (`landing`, `login`, `register`, …), so renaming a view function breaks links.
 - **`database/db.py`**: planned to hold `get_db()` (SQLite connection with `row_factory` and foreign keys enabled), `init_db()` (`CREATE TABLE IF NOT EXISTS`) and `seed_db()`. The DB file `expense_tracker.db` is gitignored.
-- **Templates**: every page extends `templates/base.html`, which provides the navbar, footer (with links to `/terms` and `/privacy`), and blocks `title`, `head`, `content` and `scripts`. Page-specific CSS/JS goes into the `head` and `scripts` blocks.
+- **Auth**: session-based via Flask's signed `session` cookie, which stores only `user_id` and `user_name` (set in `login()`, cleared in `logout()`). Passwords are checked with werkzeug's `check_password_hash`; login failures always show the same generic "Invalid email or password." message.
+- **Templates**: every page extends `templates/base.html`, which provides the session-aware navbar, footer (with links to `/terms` and `/privacy`), and blocks `title`, `head`, `flashes`, `content` and `scripts`. Page-specific CSS/JS goes into the `head` and `scripts` blocks. The `flashes` block renders flash messages globally; `login.html` and `register.html` override it with an empty block because they show flashes inside their auth card.
 - **Styling**:
   - `static/css/style.css` is the global stylesheet. Its design tokens are CSS variables on `:root` (`--ink*`, `--paper*`, `--accent`, `--font-display`/`--font-body`, `--radius-*`), using DM Serif Display and DM Sans from Google Fonts. Reuse these variables when styling.
   - `static/css/landing.css` is loaded only by `landing.html`. Its classes are prefixed `lp-` so they never collide with global styles.
@@ -44,5 +45,4 @@ For a quick check without a server, use Flask's test client: `python -c "from ap
 
 ## Known gaps
 
-- `login.html` and `register.html` submit `POST` forms, but `/login` and `/register` are registered as GET-only.
-- Logout, profile and the expense add/edit/delete routes are placeholder strings.
+- Profile and the expense add/edit/delete routes are placeholder strings.
