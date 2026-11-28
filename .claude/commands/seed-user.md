@@ -1,6 +1,6 @@
 ---
 description: Create a single dummy user in the database
-allowed-tools: Read, Bash(python3:*)
+allowed-tools: Read, Write, Bash(python:*), Bash(python3:*), Bash(venv/Scripts/python.exe:*)
 ---
 
 Read database/db.py to understand the users table 
